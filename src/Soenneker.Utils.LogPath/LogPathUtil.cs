@@ -88,16 +88,22 @@ public static class LogPathUtil
 
         // 5️⃣  Local dev fallback – <project root>/logs
         string local = Path.Combine(AppContext.BaseDirectory, "logs");
-        Directory.CreateDirectory(local);
+        EnsureDirectory(local);
 
         return Path.Combine(local, logFileName);
+    }
+
+    private static void EnsureDirectory(string dir)
+    {
+        if (!Directory.Exists(dir))
+            Directory.CreateDirectory(dir);
     }
 
     private static bool TryEnsureDirectory(string dir)
     {
         try
         {
-            Directory.CreateDirectory(dir);
+            EnsureDirectory(dir);
             return true;
         }
         catch (UnauthorizedAccessException)
