@@ -75,7 +75,15 @@ public static class LogPathUtil
             }
         }
 
-        // 4️⃣  Generic container (non-App Service, or if all above failed)
+        // 4️⃣  Fly.io
+        if (RuntimeUtil.GetFlyDataDirectory() is string flyData && Directory.Exists(flyData))
+        {
+            string dir = Path.Combine(flyData, "logs");
+            if (TryEnsureDirectory(dir))
+                return Path.Combine(dir, logFileName);
+        }
+
+        // 5️⃣  Generic container (non-App Service, or if all above failed)
         if (await RuntimeUtil.IsContainer(cancellationToken)
                              .NoSync())
         {
@@ -86,7 +94,7 @@ public static class LogPathUtil
                 return Path.Combine(localDir, logFileName);
         }
 
-        // 5️⃣  Local dev fallback – <project root>/logs
+        // 6️⃣  Local dev fallback – <project root>/logs
         string local = Path.Combine(AppContext.BaseDirectory, "logs");
         EnsureDirectory(local);
 
