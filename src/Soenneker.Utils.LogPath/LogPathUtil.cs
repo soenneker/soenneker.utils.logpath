@@ -1,5 +1,6 @@
 ﻿using Soenneker.Extensions.String;
 using Soenneker.Extensions.ValueTask;
+using Soenneker.Utils.Paths.Data;
 using Soenneker.Utils.Runtime;
 using System;
 using System.IO;
@@ -76,7 +77,7 @@ public static class LogPathUtil
         }
 
         // 4️⃣  Fly.io
-        if (RuntimeUtil.GetFlyDataDirectory() is string flyData && Directory.Exists(flyData))
+        if (DataPathResolver.GetFlyDataDirectory() is string flyData && Directory.Exists(flyData))
         {
             string dir = Path.Combine(flyData, "logs");
             if (TryEnsureDirectory(dir))
